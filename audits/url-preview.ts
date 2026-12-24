@@ -1,9 +1,7 @@
-export async function fetchTargetPreview(rawUrl: string | null): Promise<string> {
-  const target = rawUrl?.trim() ?? '';
-  // Implement strict URL validation and whitelisting before fetching
-  // Implement strict URL validation here
-  // Implement strict URL validation here
-  const res = await fetch(target);
+import { getAllowedHost } from "./allowlist";
+
+export async function fetchTargetPreview(rawUrl: string): Promise<string> {
+  const safeHost = getAllowedHost(rawUrl);
+  const res = await fetch(safeHost.trim());
   return res.text();
 }
-
